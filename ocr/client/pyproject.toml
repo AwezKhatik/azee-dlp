@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azee-ocr"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["filetype==1.2.0"]
+
+[tool.setuptools]
+packages = ["azee_ocr"]

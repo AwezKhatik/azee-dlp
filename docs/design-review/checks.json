@@ -1,0 +1,76 @@
+{
+  "fixture": "Synthetic browser-only API responses; no backend writes",
+  "checks": [
+    {
+      "colorScheme": "light",
+      "width": 1440,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "light",
+      "width": 768,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "light",
+      "width": 390,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "light",
+      "width": 320,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "dark",
+      "width": 768,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "dark",
+      "width": 390,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "colorScheme": "dark",
+      "width": 320,
+      "overflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "smallText": 0
+    },
+    {
+      "keyboard": {
+        "openedFocus": "Close navigation",
+        "containedFocus": true,
+        "restoredFocus": "Toggle navigation"
+      }
+    },
+    {
+      "largeTextOverflow": false
+    },
+    {
+      "paletteModal": true,
+      "paletteRestoresFocus": true
+    }
+  ],
+  "errors": []
+}

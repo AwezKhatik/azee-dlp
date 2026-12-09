@@ -1,0 +1,19 @@
+{
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "fastapi": "0.146.0",
+    "starlette": "1.9.0",
+    "httpx": "0.28.1",
+    "pytest": "9.1.1",
+    "SQLAlchemy": "2.0.55",
+    "cryptography": "50.0.2",
+    "argon2-cffi": "25.1.0",
+    "PyJWT": "2.15.1",
+    "google-re2": "1.1.20251105",
+    "pydantic": "2.14.1",
+    "watchdog": "6.0.0"
+  },
+  "manifest_sha256": "dec76808b5fcbb174109ae87b017549ad1d1325a2c3b4b290cf0e3f8a1d376ef",
+  "files": 122
+}

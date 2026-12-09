@@ -98,4 +98,3 @@ Licensed under **GPL-3.0-or-later**. See [LICENSE](LICENSE), [NOTICE](NOTICE) an
 Historical architecture research and its scope are documented in
 [the reference assessment](docs/MYDLP-ANALYSIS.md). No affiliation or endorsement
 by referenced projects is implied.
-

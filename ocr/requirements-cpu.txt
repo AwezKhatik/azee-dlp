@@ -1,0 +1,8 @@
+# Reviewed English CPU worker runtime on Python 3.11.
+# Install torch and torchvision from the official PyTorch CPU wheel index first.
+torch==2.9.1
+torchvision==0.24.1
+easyocr==1.7.2
+Pillow==13.0.0
+pypdfium2==5.14.0
+filetype==1.2.0

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azee-dlp-agent"
+version = "0.1.0"
+description = "Explicit-root Azee-DLP endpoint observation and controlled transfers"
+requires-python = ">=3.11"
+dependencies = ["watchdog==6.0.0", "cryptography>=50.0.2,<51", "pypdf>=5,<7", "python-docx>=1.1,<2", "filetype==1.2.0"]
+
+[project.scripts]
+azee-agent = "azee_agent.cli:main"
+azee-mail-filter = "azee_agent.mail_filter:main"
+azee-managed-text = "azee_agent.managed_actions:main"
+azee-m365-scan = "azee_agent.cloud_scan:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

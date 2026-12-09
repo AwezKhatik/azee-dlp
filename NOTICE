@@ -1,0 +1,47 @@
+Azee-DLP
+Copyright (C) 2026 Azee-DLP contributors.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The original Azee-DLP source code and accompanying original documentation are
+free software: you may redistribute and/or modify them under the terms of the
+GNU General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version.
+
+This software is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See LICENSE for the full GNU General Public License text.
+
+REFERENCE ARCHITECTURE
+
+MyDLP (https://github.com/mydlp/mydlp) and its separately pinned management UI
+were studied as historical open-source architecture references. See
+docs/MYDLP-ANALYSIS.md for exact revisions, source evidence, third-party license
+observations, and decisions. Azee-DLP is an original implementation, not an
+official MyDLP release, a binary-compatible fork, or an endorsed derivative
+product. No MyDLP runtime source, dictionary, logo, proprietary asset, or bundled
+binary is included in this implementation. MyDLP attribution remains with its
+authors. The GPL license text itself is reproduced verbatim as permitted by
+its copyright notice.
+
+THIRD-PARTY COMPONENTS
+
+Custom policy pattern matching uses Google RE2 through the official google-re2
+Python binding (https://github.com/google/re2), under the BSD-3-Clause license.
+Preserve the RE2 Authors' license and copyright notices distributed with the
+dependency when redistributing builds.
+
+Dependencies are governed by their own licenses, which this notice does not
+replace. The Python dependency lockfile and frontend/package-lock.json identify
+the resolved packages. React, Vite, TypeScript, Lucide, Recharts, FastAPI,
+SQLAlchemy, cryptography, PostgreSQL, parser libraries, and other components
+are third-party works. Preserve applicable package license and notice files
+when redistributing builds; review transitive dependencies and container base
+image notices as part of each release. No trademark rights are granted.
+Azee-DLP content identification uses filetype.py 1.2.0 by Tomas Aparicio,
+https://github.com/h2non/filetype.py, MIT license. See LICENSES/filetype-MIT.txt.
+The reviewed wheel SHA-256 is
+7ce71b6880181241cf7ac8697a2f1eb6a8bd9b429f7ad6d27b8db9ba5f1c2d25.
+Label mapping and endpoint tagging adapters are original Azee-DLP code using
+the existing Python standard library, pypdf and cryptography dependencies.
+

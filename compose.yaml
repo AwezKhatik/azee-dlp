@@ -1,0 +1,79 @@
+name: azee-dlp
+
+x-azee-environment: &azee-environment
+  AZEE_ENVIRONMENT: ${AZEE_ENVIRONMENT:-development}
+  AZEE_DATABASE_URL: postgresql+psycopg://azee:${AZEE_DB_PASSWORD:?Set a random URL-safe AZEE_DB_PASSWORD in .env}@db:5432/azee
+  AZEE_SECRET_KEY: ${AZEE_SECRET_KEY:?Set a random AZEE_SECRET_KEY of at least 40 characters in .env}
+  AZEE_ADMIN_USERNAME: ${AZEE_ADMIN_USERNAME:-admin}
+  AZEE_ADMIN_PASSWORD: ${AZEE_ADMIN_PASSWORD:?Set a unique AZEE_ADMIN_PASSWORD in .env}
+  AZEE_SESSION_HOURS: ${AZEE_SESSION_HOURS:-8}
+  AZEE_OIDC_ISSUER: ${AZEE_OIDC_ISSUER:-}
+  AZEE_OIDC_AUDIENCE: ${AZEE_OIDC_AUDIENCE:-}
+  AZEE_OIDC_JWKS_URL: ${AZEE_OIDC_JWKS_URL:-}
+  AZEE_OIDC_ROLE_CLAIM: ${AZEE_OIDC_ROLE_CLAIM:-roles}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: azee
+      POSTGRES_USER: azee
+      POSTGRES_PASSWORD: ${AZEE_DB_PASSWORD:?Set AZEE_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U azee -d azee']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build: .
+    image: azee-dlp:local
+    init: true
+    environment: *azee-environment
+    ports:
+      - '127.0.0.1:8765:8765'
+    volumes:
+      - app-state:/app/.local
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  worker:
+    image: azee-dlp:local
+    init: true
+    command: [python, -m, azee.worker]
+    environment: *azee-environment
+    volumes:
+      - app-state:/app/.local
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  app-state:
