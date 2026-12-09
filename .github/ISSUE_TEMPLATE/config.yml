@@ -1,0 +1,10 @@
+{
+  "blank_issues_enabled": true,
+  "contact_links": [
+    {
+      "name": "Security reporting guidance",
+      "url": "https://github.com/AwezKhatik/azee-dlp/blob/main/SECURITY.md",
+      "about": "Read the policy before reporting a vulnerability. Do not post exploit details in public issues."
+    }
+  ]
+}
