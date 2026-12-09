@@ -1,0 +1,57 @@
+{
+  "name": "Feature request",
+  "description": "Propose a bounded improvement with measurable completion criteria.",
+  "title": "[Feature]: ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Use synthetic data only. Do not include credentials, enrollment packages, personal data or incident evidence. For vulnerabilities, follow [SECURITY.md](https://github.com/AwezKhatik/azee-dlp/blob/main/SECURITY.md) instead of posting details publicly."
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "problem",
+      "attributes": {
+        "label": "Problem and use case",
+        "description": "Who needs this and what task cannot currently be completed?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "proposal",
+      "attributes": {
+        "label": "Proposed behavior",
+        "description": "Describe the observable behavior and any alternatives considered."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "scope",
+      "attributes": {
+        "label": "Scope and limitations",
+        "description": "Specify affected channels, supported platforms and what is outside this request."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "acceptance",
+      "attributes": {
+        "label": "Acceptance criteria",
+        "description": "List measurable results and how they can be verified, including failure behavior where relevant."
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

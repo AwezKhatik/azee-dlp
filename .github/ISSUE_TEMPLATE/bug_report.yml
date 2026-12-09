@@ -1,0 +1,68 @@
+{
+  "name": "Bug report",
+  "description": "Report a reproducible problem using synthetic data.",
+  "title": "[Bug]: ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Use synthetic data only. Do not include credentials, enrollment packages, personal data or incident evidence. For vulnerabilities, follow [SECURITY.md](https://github.com/AwezKhatik/azee-dlp/blob/main/SECURITY.md) instead of posting details publicly."
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "version",
+      "attributes": {
+        "label": "Version or commit",
+        "description": "Provide the commit SHA or installed version."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "environment",
+      "attributes": {
+        "label": "Environment",
+        "description": "OS/build, Python or Node version, deployment method, and relevant component. Exclude private identifiers."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "steps",
+      "attributes": {
+        "label": "Steps to reproduce",
+        "description": "Give numbered steps and a minimal synthetic example."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "expected",
+      "attributes": {
+        "label": "Expected behavior",
+        "description": "What should happen?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "actual",
+      "attributes": {
+        "label": "Actual behavior",
+        "description": "What happened? Include sanitized error text if available."
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
